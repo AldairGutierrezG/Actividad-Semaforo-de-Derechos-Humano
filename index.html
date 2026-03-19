@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semáforo de Derechos Humanos</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: white;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 700px;
+    margin: auto;
+    background: rgba(0,0,0,0.4);
+    padding: 25px;
+    border-radius: 15px;
+}
+
+h1 {
+    text-align: center;
+}
+
+.card {
+    margin: 15px 0;
+}
+
+label {
+    font-weight: bold;
+}
+
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    border-radius: 10px;
+    border: none;
+    resize: none;
+    font-size: 16px;
+}
+
+.green { background: #2ecc71; }
+.yellow { background: #f1c40f; color: black; }
+.red { background: #e74c3c; }
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    background: #00c6ff;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0072ff;
+}
+
+#mensaje {
+    text-align: center;
+    margin-top: 15px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🚦 Semáforo de Derechos Humanos</h1>
+    <p>Responde de manera anónima:</p>
+
+    <div class="card">
+        <label>🟢 Derecho que se respeta:</label>
+        <textarea id="verde" rows="3"></textarea>
+    </div>
+
+    <div class="card">
+        <label>🟡 Derecho en riesgo:</label>
+        <textarea id="amarillo" rows="3"></textarea>
+    </div>
+
+    <div class="card">
+        <label>🔴 Derecho que se viola:</label>
+        <textarea id="rojo" rows="3"></textarea>
+    </div>
+
+    <button onclick="enviar()">Enviar</button>
+
+    <div id="mensaje"></div>
+</div>
+
+<script>
+const URL = "https://script.google.com/macros/s/AKfycbwkQTq1CP-7ygD4Ea3VOvdbBz5OB_IiabzdwRFCvsO0KwFSoaDt5ysmIlsIXiuZQPA/exec";
+
+function enviar() {
+    const data = {
+        verde: document.getElementById("verde").value,
+        amarillo: document.getElementById("amarillo").value,
+        rojo: document.getElementById("rojo").value
+    };
+
+    fetch(URL, {
+        method: "POST",
+        body: JSON.stringify(data)
+    })
+    .then(res => res.text())
+    .then(res => {
+        document.getElementById("mensaje").innerText = "✅ Respuesta enviada correctamente";
+        
+        // Limpiar campos
+        document.getElementById("verde").value = "";
+        document.getElementById("amarillo").value = "";
+        document.getElementById("rojo").value = "";
+    })
+    .catch(err => {
+        document.getElementById("mensaje").innerText = "❌ Error al enviar";
+    });
+}
+</script>
+
+</body>
+</html>
